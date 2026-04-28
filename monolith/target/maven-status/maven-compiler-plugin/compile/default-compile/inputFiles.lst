@@ -1,0 +1,15 @@
+/Users/g0l09dx/Downloads/lab/monolith/src/main/java/com/codigofacilito/ecommerce/EcommerceMonolithApplication.java
+/Users/g0l09dx/Downloads/lab/monolith/src/main/java/com/codigofacilito/ecommerce/catalog/CatalogService.java
+/Users/g0l09dx/Downloads/lab/monolith/src/main/java/com/codigofacilito/ecommerce/catalog/ProductRepository.java
+/Users/g0l09dx/Downloads/lab/monolith/src/main/java/com/codigofacilito/ecommerce/controller/MonolithController.java
+/Users/g0l09dx/Downloads/lab/monolith/src/main/java/com/codigofacilito/ecommerce/orders/OrderRepository.java
+/Users/g0l09dx/Downloads/lab/monolith/src/main/java/com/codigofacilito/ecommerce/orders/OrderService.java
+/Users/g0l09dx/Downloads/lab/monolith/src/main/java/com/codigofacilito/ecommerce/payments/PaymentRepository.java
+/Users/g0l09dx/Downloads/lab/monolith/src/main/java/com/codigofacilito/ecommerce/payments/PaymentService.java
+/Users/g0l09dx/Downloads/lab/monolith/src/main/java/com/codigofacilito/ecommerce/shared/Customer.java
+/Users/g0l09dx/Downloads/lab/monolith/src/main/java/com/codigofacilito/ecommerce/shared/Order.java
+/Users/g0l09dx/Downloads/lab/monolith/src/main/java/com/codigofacilito/ecommerce/shared/OrderItem.java
+/Users/g0l09dx/Downloads/lab/monolith/src/main/java/com/codigofacilito/ecommerce/shared/Payment.java
+/Users/g0l09dx/Downloads/lab/monolith/src/main/java/com/codigofacilito/ecommerce/shared/Product.java
+/Users/g0l09dx/Downloads/lab/monolith/src/main/java/com/codigofacilito/ecommerce/users/CustomerRepository.java
+/Users/g0l09dx/Downloads/lab/monolith/src/main/java/com/codigofacilito/ecommerce/users/UserService.java
