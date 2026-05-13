@@ -1,0 +1,210 @@
+openapi: '3.0.3'
+info:
+  title: Catalog Service API
+  description: |
+    API REST del Bounded Context de Catálogo de la plataforma eCommerce.
+    
+    Este servicio gestiona: Products, Categories e Inventory.
+    
+    **Fuente:** OpenAPI Initiative (2023). OpenAPI Specification 3.0.3. openapis.org
+  version: '1.0.0'
+  contact:
+    name: Código Facilito
+    url: https://codigofacilito.com
+
+servers:
+  - url: http://localhost:8081
+    description: Local development
+
+tags:
+  - name: products
+    description: Operaciones sobre productos del catálogo
+  - name: categories
+    description: Operaciones sobre categorías
+
+paths:
+  /products:
+    get:
+      tags: [products]
+      summary: Listar todos los productos activos
+      operationId: listProducts
+      parameters:
+        - name: categoryId
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 0
+        - name: size
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+      responses:
+        '200':
+          description: Lista de productos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductPage'
+
+  /products/{id}:
+    get:
+      tags: [products]
+      summary: Obtener un producto por ID
+      operationId: getProductById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            example: prod-1
+      responses:
+        '200':
+          description: Producto encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductResponse'
+        '404':
+          description: Producto no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /products/{id}/stock:
+    get:
+      tags: [products]
+      summary: Consultar stock disponible de un producto
+      operationId: getProductStock
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Stock actual
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StockResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /categories:
+    get:
+      tags: [categories]
+      summary: Listar todas las categorías
+      operationId: listCategories
+      responses:
+        '200':
+          description: Lista de categorías
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CategoryResponse'
+
+components:
+  schemas:
+    ProductResponse:
+      type: object
+      required: [id, name, price, sku, active]
+      properties:
+        id:
+          type: string
+          example: prod-1
+        name:
+          type: string
+          example: Laptop Pro 15
+        description:
+          type: string
+          nullable: true
+        price:
+          type: number
+          format: double
+          example: 1299.99
+        stockQuantity:
+          type: integer
+          example: 50
+        sku:
+          type: string
+          example: LAP-PRO-15
+        active:
+          type: boolean
+        category:
+          $ref: '#/components/schemas/CategoryResponse'
+        createdAt:
+          type: string
+          format: date-time
+
+    ProductPage:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductResponse'
+        totalElements:
+          type: integer
+        totalPages:
+          type: integer
+        page:
+          type: integer
+        size:
+          type: integer
+
+    CategoryResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+
+    StockResponse:
+      type: object
+      properties:
+        productId:
+          type: string
+        availableQuantity:
+          type: integer
+        lastUpdated:
+          type: string
+          format: date-time
+
+    ErrorResponse:
+      type: object
+      properties:
+        code:
+          type: string
+          example: PRODUCT_NOT_FOUND
+        message:
+          type: string
+          example: Product with id 'prod-999' not found
+        timestamp:
+          type: string
+          format: date-time
+
+  responses:
+    NotFound:
+      description: Recurso no encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
